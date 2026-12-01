@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chuyên đề Chi bộ Quý IV/2026 — Giáo dục học sinh thời đại AI | Trường THPT Năng khiếu TDTT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-app: #eef2f7;
+      --bg-card: #ffffff;
+      --bg-sub: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --party-red: #b91c1c;
+      --primary: #0f766e;
+      --accent: #1d4ed8;
+      --accent-soft: rgba(29, 78, 216, 0.09);
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.11);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.09);
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.07);
+      --radius: 16px;
+    }
+
+    body.dark-mode {
+      --bg-app: #090e1a;
+      --bg-card: #121b2e;
+      --bg-sub: #1a253c;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #26344f;
+      --party-red: #ef4444;
+      --primary: #14b8a6;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.16);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.36);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.62;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, #991b1b 0%, #b91c1c 52%, #b45309 100%);
+      color: #fff;
+      padding: 13px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      box-shadow: 0 4px 16px rgba(153, 27, 27, 0.25);
+    }
+    .brand-group { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-emblem {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.35rem; flex-shrink: 0;
+    }
+    .brand-text h1 { font-size: 1.0rem; font-weight: 700; line-height: 1.32; }
+    .brand-text .sub { font-size: 0.78rem; opacity: 0.94; font-weight: 400; margin-top: 2px; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .score-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.81rem; font-weight: 700;
+    }
+    .hdr-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff; border-radius: 10px;
+      padding: 7px 12px; font-family: inherit; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; transition: 0.18s;
+    }
+    .hdr-btn:hover { background: rgba(255, 255, 255, 0.28); }
+
+    .sticky-toolbar {
+      position: sticky; top: 0; z-index: 80;
+      background: var(--bg-card); border-bottom: 1px solid var(--border);
+      padding: 9px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .audio-controls { display: flex; align-items: center; gap: 7px; flex-shrink: 0; flex-wrap: wrap; }
+    .btn-audio {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: linear-gradient(135deg, #b91c1c, #d97706);
+      color: #fff; border: none; border-radius: 999px;
+      padding: 7px 15px; font-family: inherit; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; transition: 0.2s;
+      box-shadow: 0 2px 8px rgba(185, 28, 28, 0.25);
+    }
+    .btn-audio.playing { background: linear-gradient(135deg, #1d4ed8, #0f766e); }
+    .audio-eq { display: none; align-items: flex-end; gap: 2px; height: 13px; }
+    .audio-eq span { display: inline-block; width: 2.5px; height: 4px; background: #fff; border-radius: 2px; }
+    .btn-audio.playing .audio-eq { display: inline-flex; }
+    .btn-audio.playing .audio-eq span:nth-child(1) { animation: eqBounce 0.65s ease-in-out infinite 0.0s; }
+    .btn-audio.playing .audio-eq span:nth-child(2) { animation: eqBounce 0.65s ease-in-out infinite 0.16s; }
+    .btn-audio.playing .audio-eq span:nth-child(3) { animation: eqBounce 0.65s ease-in-out infinite 0.30s; }
+    .btn-audio.playing .audio-eq span:nth-child(4) { animation: eqBounce 0.65s ease-in-out infinite 0.12s; }
+    @keyframes eqBounce { 0%,100% { height: 4px; } 50% { height: 13px; } }
+    .btn-stop, .btn-bgm {
+      background: var(--bg-sub); color: var(--text-main);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 12px; font-family: inherit; font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; transition: 0.16s;
+    }
+    .btn-stop:hover { border-color: var(--danger); color: var(--danger); }
+    .btn-bgm.active {
+      background: var(--accent-soft); color: var(--accent); border-color: rgba(29, 78, 216, 0.35);
+    }
+    .btn-bgm:hover { border-color: var(--accent); }
+
+    .slide-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; flex: 1; }
+    .pill-item {
+      border: 1px solid var(--border); background: var(--bg-sub); color: var(--text-muted);
+      border-radius: 999px; padding: 5px 11px;
+      font-family: inherit; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: 0.16s;
+    }
+    .pill-item.active {
+      background: linear-gradient(135deg, #b91c1c, #d97706);
+      color: #fff; border-color: transparent;
+    }
+    .pill-item.done:not(.active) {
+      background: var(--success-soft); color: var(--success); border-color: rgba(5, 150, 105, 0.35);
+    }
+
+    .app-container {
+      width: 100%; max-width: 1420px;
+      margin: 16px auto 24px; padding: 0 18px;
+      flex: 1;
+    }
+    .slide-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .content-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .hero-banner {
+      background: linear-gradient(135deg, #991b1b 0%, #b91c1c 58%, #d97706 100%);
+      color: #fff;
+      padding: 20px 24px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 999px;
+      padding: 3px 11px; font-size: 0.75rem; font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .hero-banner h2 { font-size: 1.24rem; line-height: 1.36; font-weight: 700; }
+    .hero-sub { font-size: 0.84rem; opacity: 0.94; margin-top: 6px; font-weight: 400; }
+
+    .card-body { padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; }
+    .group-fig-wrap {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-sub);
+    }
+    .group-fig-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+    .group-fig-cap {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--bg-sub);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .info-block {
+      background: var(--bg-sub);
+      border-left: 4px solid var(--party-red);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.89rem;
+      font-weight: 400;
+    }
+    .info-block.teal { border-left-color: var(--primary); }
+    .info-block.blue { border-left-color: var(--accent); }
+    .info-block h3 { font-size: 0.92rem; font-weight: 700; color: var(--party-red); margin-bottom: 6px; }
+    .info-block.teal h3 { color: var(--primary); }
+    .info-block.blue h3 { color: var(--accent); }
+    .bullet-list { padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+
+    .infra-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .infra-box {
+      background: var(--bg-sub); border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px 12px; text-align: center;
+    }
+    .infra-title { font-size: 0.94rem; font-weight: 700; color: var(--primary); line-height: 1.25; }
+    .infra-lbl { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
+
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .cmp-card {
+      background: var(--bg-sub); border: 1px solid var(--border);
+      border-radius: 11px; padding: 11px 13px; font-size: 0.85rem;
+    }
+    .cmp-card.modern { border-color: rgba(5, 150, 105, 0.45); background: var(--success-soft); }
+    .cmp-head { font-weight: 700; margin-bottom: 6px; font-size: 0.88rem; color: var(--text-main); }
+
+    .roadmap-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .road-item {
+      background: var(--bg-sub); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 11px; font-size: 0.82rem;
+    }
+    .road-item .rd-tag { font-weight: 700; color: var(--party-red); font-size: 0.77rem; }
+
+    .right-col { display: flex; flex-direction: column; gap: 15px; }
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px 18px;
+      font-weight: 400;
+    }
+    .quiz-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;
+    }
+    .q-badge {
+      background: var(--accent-soft); color: var(--accent);
+      border-radius: 999px; padding: 3px 10px; font-size: 0.74rem; font-weight: 600;
+    }
+    .q-status { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+
+    .quiz-fig-wrap {
+      margin-bottom: 12px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-sub);
+    }
+    .quiz-fig-wrap img {
+      display: block;
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      object-position: center 25%;
+      border-radius: 12px;
+    }
+    .quiz-fig-cap {
+      padding: 7px 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: var(--bg-sub);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .q-stem { font-size: 0.90rem; font-weight: 400; margin-bottom: 11px; line-height: 1.56; }
+    .q-prefix { font-weight: 700; color: var(--text-main); margin-right: 4px; }
+    .mcq-options { display: flex; flex-direction: column; gap: 8px; }
+    .mcq-opt {
+      text-align: left;
+      background: var(--bg-sub); color: var(--text-main);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 12px; font-family: inherit; font-size: 0.86rem; font-weight: 400;
+      cursor: pointer; transition: 0.15s;
+      display: flex; align-items: baseline; gap: 6px;
+    }
+    .mcq-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+    .opt-key { font-weight: 700; color: var(--text-main); flex-shrink: 0; }
+    .mcq-opt.correct { background: var(--success-soft); border-color: var(--success); }
+    .mcq-opt.wrong { background: var(--danger-soft); border-color: var(--danger); }
+
+    .q-feedback {
+      margin-top: 11px; border-radius: 10px; padding: 10px 12px;
+      font-size: 0.83rem; font-weight: 400; line-height: 1.52;
+    }
+    .q-feedback.ok { background: var(--success-soft); border: 1px solid rgba(5, 150, 105, 0.35); }
+    .q-feedback.err { background: var(--danger-soft); border: 1px solid rgba(220, 38, 38, 0.35); }
+
+    .takeaway-box {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 14px 18px; font-size: 0.85rem;
+    }
+    .takeaway-box h4 { font-size: 0.88rem; color: var(--primary); margin-bottom: 5px; }
+
+    .bottom-nav {
+      background: var(--bg-card); border-top: 1px solid var(--border);
+      padding: 10px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: var(--bg-sub); color: var(--text-main);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 16px; font-family: inherit; font-size: 0.84rem; font-weight: 600;
+      cursor: pointer; transition: 0.16s;
+    }
+    .nav-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .nav-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .nav-btn.primary {
+      background: linear-gradient(135deg, #b91c1c, #d97706); color: #fff; border: none;
+    }
+    .nav-status { font-size: 0.81rem; color: var(--text-muted); text-align: center; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.56);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 300;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--bg-card); color: var(--text-main);
+      border: 1px solid var(--border); border-radius: 18px;
+      width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto;
+      padding: 20px 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+    .modal-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .modal-top h3 { font-size: 1.05rem; font-weight: 700; color: var(--party-red); }
+    .modal-close {
+      background: var(--bg-sub); border: 1px solid var(--border); color: var(--text-main);
+      width: 32px; height: 32px; border-radius: 9px; font-size: 1rem; cursor: pointer;
+    }
+    .info-tbl { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.84rem; }
+    .info-tbl td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; }
+    .info-tbl td:first-child { color: var(--text-muted); width: 36%; }
+
+    @media (max-width: 1040px) {
+      .slide-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .infra-grid, .compare-grid, .roadmap-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-group">
+      <div class="brand-emblem">🇻🇳</div>
+      <div class="brand-text">
+        <h1>CHUYÊN ĐỀ CHI BỘ QUÝ IV/2026: NÂNG CAO TINH THẦN TRÁCH NHIỆM TRONG CÔNG TÁC GIÁO DỤC HỌC SINH THỜI KỲ CHUYỂN ĐỔI SỐ</h1>
+        <div class="sub">Chi bộ Trường THPT Năng khiếu TDTT — Báo cáo viên: Đồng chí Trần Tuấn Anh – Chi ủy viên, Chủ tịch Công đoàn, Giáo viên dạy Toán</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="score-pill" id="progressBadge">📋 0/6 câu thảo luận</div>
+      <button class="hdr-btn" onclick="openModal('presenterModal')">👨‍🏫 Báo cáo viên</button>
+      <button class="hdr-btn" id="themeBtn" onclick="toggleTheme()">🌙 Tối</button>
+    </div>
+  </header>
+
+  <nav class="sticky-toolbar">
+    <div class="audio-controls">
+      <button class="btn-audio" id="btnAudio" onclick="playCurrentSlideAudio(false)">
+        <span class="audio-ico" aria-hidden="true">🔊</span>
+        <span class="audio-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span class="audio-lbl">Nghe trình bày</span>
+      </button>
+      <button class="btn-stop" onclick="stopAllAudio()">⏹ Dừng</button>
+      <button class="btn-bgm active" id="btnBgm" onclick="toggleBgm()">🎵 Nhạc nền: Bật (30%)</button>
+    </div>
+    <div class="slide-pills" id="slidePills"></div>
+  </nav>
+
+  <audio id="bgmPlayer" src="audio/nhac_nen.mp3" loop preload="auto" onerror="handleBgmFallback(this);"></audio>
+
+  <main class="app-container" id="mainContainer"></main>
+
+  <footer class="bottom-nav">
+    <button class="nav-btn" id="btnPrev" onclick="goSlide(currentSlide - 1)">← Phần trước</button>
+    <div class="nav-status" id="navStatus"></div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="nav-btn" id="btnRestartBottom" style="display:none;" onclick="restartPresentation()">🔄 Xem lại từ đầu</button>
+      <button class="nav-btn primary" id="btnNext" onclick="goSlide(currentSlide + 1)">Phần tiếp theo →</button>
+    </div>
+  </footer>
+
+  <!-- Modal Thông tin Báo cáo viên -->
+  <div class="modal-backdrop" id="presenterModal" onclick="if(event.target===this) closeModal('presenterModal')">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3>👨‍🏫 Thông tin Báo cáo viên Chuyên đề Quý IV/2026</h3>
+        <button class="modal-close" onclick="closeModal('presenterModal')">✕</button>
+      </div>
+      <div style="background:linear-gradient(135deg,#991b1b,#b45309); color:#fff; padding:15px 16px; border-radius:12px;">
+        <div style="font-size:1.06rem; font-weight:700;">Đồng chí Trần Tuấn Anh</div>
+        <div style="font-size:0.83rem; opacity:0.94; margin-top:2px;">Chi ủy viên — Chủ tịch Công đoàn — Giáo viên dạy Toán</div>
+      </div>
+      <table class="info-tbl">
+        <tr><td>Tổ chức Đảng</td><td>Chi bộ Trường THPT Năng khiếu TDTT (trực thuộc Đảng ủy Phường Tân Định)</td></tr>
+        <tr><td>Đơn vị công tác</td><td>Trường THPT Năng khiếu Thể dục Thể thao</td></tr>
+        <tr><td>Tên chuyên đề</td><td>Nâng cao tinh thần trách nhiệm trong công tác giáo dục học sinh thời kỳ chuyển đổi số</td></tr>
+        <tr><td>Trọng tâm nội dung</td><td>Công tác giảng dạy, giáo dục học sinh trong thời đại AI và đổi mới sinh hoạt dưới cờ</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const EMBEDDED_EDGE_AUDIO = /*__EMBEDDED_EDGE_AUDIO_START__*/{}/*__EMBEDDED_EDGE_AUDIO_END__*/;
+    const PREFERRED_EDGE_VOICE = 'Microsoft Nam Minh Online (Natural) - Vietnamese (Vietnam)';
+    const BGM_DEFAULT_VOLUME = 0.30;
+
+    function handleImgFallback(imgEl, idx) {
+      if (imgEl.dataset.fallbackStep !== '1' && SLIDES[idx]) {
+        imgEl.dataset.fallbackStep = '1';
+        imgEl.src = 'netlify_chuyen_de_Q4_2026/' + SLIDES[idx].imageSrc;
+        return;
+      }
+      imgEl.onerror = null;
+    }
+
+    function handleStaticImgFallback(imgEl, relPath) {
+      if (imgEl && imgEl.dataset.fallbackStep !== '1') {
+        imgEl.dataset.fallbackStep = '1';
+        imgEl.src = 'netlify_chuyen_de_Q4_2026/' + relPath;
+        return;
+      }
+      if (imgEl) imgEl.onerror = null;
+    }
+
+    function handleBgmFallback(audioEl) {
+      if (audioEl && audioEl.dataset.fallbackStep !== '1') {
+        audioEl.dataset.fallbackStep = '1';
+        audioEl.src = 'netlify_chuyen_de_Q4_2026/audio/nhac_nen.mp3';
+      }
+    }
+
+    let currentSlide = 0;
+    let isDark = false;
+    let answers = {};
+    let activeAudioEl = null;
+    let isPlayingSpeech = false;
+    let bgmEnabled = true;
+    let bgmUserPaused = false;
+    let bgmInitDone = false;
+    let slideAutoPlayTimer = null;
+    let cachedViVoices = [];
+
+    function rankMaleViVoice(v) {
+      const n = (v.name || '').toLowerCase();
+      let sc = 0;
+      if (n === PREFERRED_EDGE_VOICE.toLowerCase()) sc += 500;
+      if (n.includes('namminh') || n.includes('nam minh')) sc += 200;
+      if (n.includes('microsoft')) sc += 40;
+      if (n.includes('natural') || n.includes('online')) sc += 30;
+      if (n.includes('male') || n.includes('nam') || n.includes('microsoft an')) sc += 75;
+      if (n.includes('google')) sc += 40;
+      if (
+        n.includes('hoaimy') || n.includes('hoài my') ||
+        n.includes('female') || n.includes('nữ') ||
+        n.includes('linh') || n.includes('mai') ||
+        n.includes('lan') || n.includes('chi')
+      ) sc -= 250;
+      return sc;
+    }
+
+    function refreshViVoices() {
+      if (!('speechSynthesis' in window)) return [];
+      const list = window.speechSynthesis.getVoices() || [];
+      cachedViVoices = list
+        .filter(v => (v.lang || '').toLowerCase().startsWith('vi'))
+        .sort((a, b) => rankMaleViVoice(b) - rankMaleViVoice(a));
+      return cachedViVoices;
+    }
+    if ('speechSynthesis' in window) {
+      refreshViVoices();
+      window.speechSynthesis.onvoiceschanged = refreshViVoices;
+    }
+
+    function uWord(pattern, flags = 'giu') {
+      return new RegExp(`(?<![\\p{L}\\p{N}_])(?:${pattern})(?![\\p{L}\\p{N}_])`, flags);
+    }
+
+    function normalizeForVietnameseSpeech(text) {
+      let s = String(text || '');
+      s = s.replace(/[—–]/g, ', ');
+      s = s.replace(uWord('57-NQ/TW'), 'năm mươi bảy nghị quyết trung ương');
+      s = s.replace(uWord('07-CT/TW'), 'không bảy, Cê Tê gạch chéo Tê Vê đúp');
+      s = s.replace(uWord('50-CT/TW'), 'năm mươi chỉ thị trung ương');
+      s = s.replace(uWord('26-KH/ĐU'), 'hai mươi sáu kế hoạch đảng ủy');
+      s = s.replace(uWord('15/2026/TT-BGDĐT'), 'mười lăm năm hai nghìn không trăm hai mươi sáu, thông tư Bộ Giáo dục và Đào tạo');
+      s = s.replace(/50%\s*(?:–|-|đến|tới)\s*70%/giu, 'năm mươi phần trăm đến bảy mươi phần trăm');
+      s = s.replace(/100%/g, 'một trăm phần trăm');
+      s = s.replace(/50%/g, 'năm mươi phần trăm');
+      s = s.replace(/70%/g, 'bảy mươi phần trăm');
+      s = s.replace(uWord('Quý IV/2026'), 'Quý bốn năm 2026');
+      s = s.replace(uWord('Quý IV'), 'Quý bốn');
+      s = s.replace(uWord('K12 Online'), 'Ca mười hai on lai');
+      s = s.replace(uWord('mạng LAN|LAN'), 'mạng lan');
+      s = s.replace(uWord('QR', 'gu'), 'quy rờ');
+      s = s.replace(/\(\s*AI\s*\)/g, 'ây ai');
+      s = s.replace(uWord('AI', 'gu'), 'ây ai');
+      s = s.replace(uWord('Online'), 'on lai');
+      s = s.replace(uWord('Internet'), 'in tơ nét');
+      s = s.replace(uWord('Laptop|laptop'), 'láp tóp');
+      s = s.replace(uWord('Tivi|tivi|TV'), 'ti vi');
+      s = s.replace(uWord('THPT'), 'Trung học phổ thông');
+      s = s.replace(uWord('TDTT'), 'Thể dục Thể thao');
+      s = s.replace(uWord('CNTT'), 'Công nghệ thông tin');
+      s = s.replace(uWord('5512'), 'năm năm một hai');
+      s = s.replace(/\b(\d+),(\d+)\b/g, '$1 phẩy $2');
+      s = s.replace(/\s+/g, ' ').replace(/\s+,/g, ',').replace(/,\s*,+/g, ', ').trim();
+      return s;
+    }
+
+    function cancelAutoPlayTimer() {
+      if (slideAutoPlayTimer) { clearTimeout(slideAutoPlayTimer); slideAutoPlayTimer = null; }
+    }
+
+    function getBgmEl() {
+      const bgmPlayer = document.getElementById('bgmPlayer');
+      if (!bgmPlayer) return null;
+      bgmPlayer.volume = BGM_DEFAULT_VOLUME;
+      bgmPlayer.loop = true;
+      if (!bgmPlayer._endedBound) {
+        bgmPlayer._endedBound = true;
+        bgmPlayer.onended = () => {
+          if (bgmEnabled && !bgmUserPaused) {
+            bgmPlayer.currentTime = 0;
+            bgmPlayer.volume = BGM_DEFAULT_VOLUME;
+            const p = bgmPlayer.play();
+            if (p && typeof p.catch === 'function') { p.catch(() => {}); }
+          }
+        };
+      }
+      return bgmPlayer;
+    }
+
+    function startBgmIfEnabled() {
+      const bgmPlayer = getBgmEl();
+      if (!bgmPlayer || !bgmEnabled || bgmUserPaused) return;
+      bgmPlayer.volume = BGM_DEFAULT_VOLUME;
+      bgmPlayer.loop = true;
+      if (!bgmPlayer.paused) return;
+      try {
+        const p = bgmPlayer.play();
+        if (p && typeof p.catch === 'function') { p.catch(() => {}); }
+      } catch (e) {}
+    }
+
+    function initBgmAutoStart() {
+      if (bgmInitDone) return;
+      bgmInitDone = true;
+      startBgmIfEnabled();
+      const onFirstInteract = () => {
+        if (bgmEnabled && !bgmUserPaused) startBgmIfEnabled();
+      };
+      ['pointerdown', 'click', 'keydown'].forEach(evt => {
+        document.addEventListener(evt, onFirstInteract, { once: true });
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', initBgmAutoStart);
+
+    function pauseBgmByUser() {
+      const bgmPlayer = getBgmEl();
+      if (!bgmPlayer) return;
+      try { bgmPlayer.pause(); } catch (e) {}
+    }
+
+    function toggleBgm() {
+      bgmEnabled = !bgmEnabled;
+      bgmUserPaused = !bgmEnabled;
+      const btn = document.getElementById('btnBgm');
+      if (btn) {
+        btn.classList.toggle('active', bgmEnabled);
+        btn.textContent = bgmEnabled ? '🎵 Nhạc nền: Bật (30%)' : '🔇 Nhạc nền: Tắt';
+      }
+      if (!bgmEnabled) {
+        pauseBgmByUser();
+      } else {
+        startBgmIfEnabled();
+      }
+    }
+
+    function setAudioBtnState(playing) {
+      isPlayingSpeech = !!playing;
+      const btn = document.getElementById('btnAudio');
+      if (btn) {
+        btn.classList.toggle('playing', isPlayingSpeech);
+        const lbl = btn.querySelector('.audio-lbl');
+        if (lbl && lbl.textContent !== 'Nghe trình bày') lbl.textContent = 'Nghe trình bày';
+      }
+    }
+
+    function finishAudioPlayback() {
+      setAudioBtnState(false);
+    }
+
+    function stopAllAudio() {
+      cancelAutoPlayTimer();
+      if (activeAudioEl) {
+        try { activeAudioEl.pause(); activeAudioEl.currentTime = 0; } catch (e) {}
+        activeAudioEl = null;
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      setAudioBtnState(false);
+    }
+
+    function playTTSFallback(idx, isAuto) {
+      if (!('speechSynthesis' in window)) { finishAudioPlayback(); return; }
+      const raw = (SLIDES[idx] && SLIDES[idx].script) || '';
+      if (!raw) { finishAudioPlayback(); return; }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(normalizeForVietnameseSpeech(raw));
+        utter.lang = 'vi-VN';
+        utter.rate = 0.95;
+        utter.pitch = 1.0;
+        const voices = refreshViVoices();
+        if (voices.length > 0) utter.voice = voices[0];
+        utter.onstart = () => {
+          if (currentSlide === idx) {
+            setAudioBtnState(true);
+            startBgmIfEnabled();
+          }
+        };
+        utter.onend = () => finishAudioPlayback();
+        utter.onerror = () => finishAudioPlayback();
+        if (!isAuto) {
+          setAudioBtnState(true);
+          startBgmIfEnabled();
+        }
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        finishAudioPlayback();
+      }
+    }
+
+    function tryExternalAudio(urls, idx, isAuto, onFail) {
+      if (!urls.length) { onFail(); return; }
+      const [first, ...rest] = urls;
+      const a = new Audio(first);
+      a.volume = 1.0;
+      activeAudioEl = a;
+      let settled = false;
+      const failOnce = () => {
+        if (settled) return;
+        settled = true;
+        if (activeAudioEl === a) tryExternalAudio(rest, idx, isAuto, onFail);
+      };
+      a.onplaying = () => {
+        settled = true;
+        if (activeAudioEl === a) {
+          setAudioBtnState(true);
+          startBgmIfEnabled();
+        }
+      };
+      a.onended = () => { if (activeAudioEl === a) finishAudioPlayback(); };
+      a.onerror = failOnce;
+      const p = a.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          settled = true;
+          setAudioBtnState(true);
+          startBgmIfEnabled();
+        }).catch(err => {
+          if (err && err.name === 'NotAllowedError' && isAuto) {
+            finishAudioPlayback();
+            return;
+          }
+          failOnce();
+        });
+      }
+    }
+
+    function playCurrentSlideAudio(isAuto = false) {
+      const idx = currentSlide;
+      stopAllAudio();
+      const embedded = EMBEDDED_EDGE_AUDIO[String(idx)];
+      if (embedded) {
+        const a = new Audio(embedded);
+        a.volume = 1.0;
+        activeAudioEl = a;
+        a.onended = () => { if (activeAudioEl === a) finishAudioPlayback(); };
+        a.onerror = () => { if (activeAudioEl === a) playTTSFallback(idx, isAuto); };
+        const p = a.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            if (activeAudioEl === a) {
+              setAudioBtnState(true);
+              startBgmIfEnabled();
+            }
+          }).catch(err => {
+            if (err && err.name === 'NotAllowedError' && isAuto) {
+              finishAudioPlayback();
+              return;
+            }
+            playTTSFallback(idx, isAuto);
+          });
+        } else {
+          setAudioBtnState(true);
+          startBgmIfEnabled();
+        }
+        return;
+      }
+      const n = idx + 1;
+      tryExternalAudio([`audio/slide${n}.mp3`, `netlify_chuyen_de_Q4_2026/audio/slide${n}.mp3`], idx, isAuto, () => playTTSFallback(idx, isAuto));
+    }
+
+    function scheduleSlideAutoPlay(idx) {
+      cancelAutoPlayTimer();
+      slideAutoPlayTimer = setTimeout(() => {
+        slideAutoPlayTimer = null;
+        if (currentSlide === idx) playCurrentSlideAudio(true);
+      }, 1000);
+    }
+
+    const SLIDES = [
+  {
+    "id": 0,
+    "shortTitle": "1. Giới thiệu & Khởi động",
+    "badge": "CHUYÊN ĐỀ CHI BỘ QUÝ IV/2026 — TRANG 1 / 6",
+    "title": "Nâng cao tinh thần trách nhiệm trong công tác giáo dục học sinh thời kỳ chuyển đổi số",
+    "subtitle": "Báo cáo viên: Đồng chí Trần Tuấn Anh – Chi ủy viên, Chủ tịch Công đoàn, Giáo viên dạy Toán",
+    "imageSrc": "assets/slide1.jpg",
+    "imageCaption": "Ảnh thực tế: Đội ngũ nhà giáo tham gia bồi dưỡng, trao đổi chuyên môn công nghệ số và trí tuệ nhân tạo",
+    "takeaway": "Trong thời đại trí tuệ nhân tạo (AI) phát triển mạnh mẽ, tinh thần tự học tập, thích nghi nhanh với công nghệ mới và trách nhiệm nêu gương của mỗi Đảng viên – Giáo viên là nhân tố quyết định chất lượng giáo dục toàn diện.",
+    "script": "Kính thưa toàn thể các đồng chí đảng viên Chi bộ Trường THPT Năng khiếu TDTT. Trước sự phát triển vượt bậc của trí tuệ nhân tạo AI và chuyển đổi số giáo dục hiện nay; nhiệm vụ giảng dạy và giáo dục học sinh phổ thông đang đứng trước nhiều thời cơ thuận lợi lẫn yêu cầu đổi mới cấp thiết. Thực hiện Kế hoạch sinh hoạt chuyên đề năm 2026 của Chi bộ; hôm nay, tôi, Trần Tuấn Anh, Chi ủy viên, Chủ tịch Công đoàn, Giáo viên dạy Toán, xin trân trọng báo cáo chuyên đề Quý bốn năm 2026: Nâng cao tinh thần trách nhiệm trong công tác giáo dục học sinh thời kỳ chuyển đổi số. Trọng tâm của chuyên đề tập trung vào nhiệm vụ giảng dạy và giáo dục học sinh trong thời đại công nghệ AI; từ việc quán triệt các chỉ thị, nghị quyết của Đảng đến yêu cầu mỗi thầy cô phải chủ động tìm tòi, học hỏi và thích nghi nhanh với những công nghệ mới, những nền tảng chuyển đổi số mới do ngành Giáo dục triển khai; đồng thời phát huy hiệu quả tivi thông thường, đường mạng LAN tốc độ cao cùng laptop cá nhân tại trường. Bên cạnh nền tảng học tập trực tuyến K12 Online, thầy cô có thể sáng tạo ra nhiều hình thức bài giảng tương tác thông minh, sinh động phù hợp với đặc thù từng môn học; nêu cao tinh thần tự học tập, tự trau dồi, không làm đối phó và đổi mới giờ học trên lớp lẫn hoạt động ngoại khóa, sinh hoạt dưới cờ. Đến với câu hỏi thảo luận mở đầu ở trang một: Trong bối cảnh trí tuệ nhân tạo (AI) phát triển mạnh mẽ hiện nay, nhiệm vụ trung tâm của mỗi Đảng viên – Giáo viên trên bục giảng là gì? Kính mời các đồng chí đảng viên cùng suy nghĩ và lựa chọn phương án trả lời phù hợp ở phía bên phải màn hình.",
+    "bodyHTML": "\n          <div class=\"group-fig-wrap\">\n            <img src=\"assets/chi_bo_nktdtt.jpg\" alt=\"Tập thể Chi bộ Trường THPT Năng khiếu Thể dục Thể thao\" loading=\"eager\" onerror=\"handleStaticImgFallback(this, 'assets/chi_bo_nktdtt.jpg');\" />\n            <div class=\"group-fig-cap\">Tập thể Chi bộ Trường THPT Năng khiếu Thể dục Thể thao</div>\n          </div>\n          <div class=\"info-block\">\n            <h3>📌 Bối cảnh thời đại AI &amp; Trọng tâm chuyên đề Quý IV/2026</h3>\n            <ul class=\"bullet-list\">\n              <li>Sự phát triển nhanh chóng của trí tuệ nhân tạo (AI) tạo nên bước ngoặt lớn trong cách thầy cô thiết kế Kế hoạch bài dạy tương tác và cách học sinh tiếp nhận tri thức hằng ngày.</li>\n              <li>Mỗi Đảng viên – Giáo viên cần chủ động tìm tòi, học tập, tự trau dồi và thích nghi nhanh với những công nghệ mới, những nền tảng chuyển đổi số mới do ngành Giáo dục triển khai để nâng cao chất lượng giáo dục toàn diện.</li>\n            </ul>\n          </div>\n          <div class=\"info-block teal\">\n            <h3>🗺️ Cấu trúc 6 phần trình bày chuyên đề</h3>\n            <div class=\"roadmap-grid\" style=\"margin-top:6px;\">\n              <div class=\"road-item\"><div class=\"rd-tag\">Trang 1</div>Giới thiệu bối cảnh thời đại AI &amp; Khởi động</div>\n              <div class=\"road-item\"><div class=\"rd-tag\">Trang 2</div>Cơ sở chính trị, định hướng Ngành &amp; Trách nhiệm</div>\n              <div class=\"road-item\"><div class=\"rd-tag\">Trang 3</div>Hạ tầng tivi thông thường, mạng LAN &amp; Laptop</div>\n              <div class=\"road-item\"><div class=\"rd-tag\">Trang 4</div>Ứng dụng AI gợi ý, ý tưởng &amp; Bài giảng tương tác</div>\n              <div class=\"road-item\"><div class=\"rd-tag\">Trang 5</div>Tương tác trong lớp học &amp; Hoạt động ngoại khóa</div>\n              <div class=\"road-item\"><div class=\"rd-tag\">Trang 6</div>Kho học liệu dùng chung &amp; Cam kết Chi bộ</div>\n            </div>\n          </div>",
+    "question": {
+      "id": "q1",
+      "stem": "Trong bối cảnh trí tuệ nhân tạo (AI) phát triển mạnh mẽ hiện nay, nhiệm vụ trung tâm của mỗi Đảng viên – Giáo viên trên bục giảng là gì?",
+      "options": [
+        "Giữ nguyên hoàn toàn phương pháp truyền thống và hạn chế tiếp xúc với công nghệ mới.",
+        "Chủ động tự học tập, thích nghi nhanh với công nghệ mới để thiết kế bài giảng tương tác, đồng thời dẫn dắt nhân cách và tư duy học sinh.",
+        "Giao toàn bộ việc soạn Kế hoạch bài dạy, giảng bài và chấm điểm cho phần mềm tự động.",
+        "Chỉ tìm hiểu các phần mềm công nghệ khi có đợt kiểm tra hoặc hội thi giáo viên giỏi."
+      ],
+      "answer": 1,
+      "feedbackOk": "Chính xác! Trong kỷ nguyên AI, người Đảng viên – Giáo viên phải chủ động làm chủ công nghệ mới như công cụ hỗ trợ thiết kế bài giảng tương tác, đồng thời giữ vững vai trò dẫn dắt nhân cách và tư duy cho học sinh."
+    }
+  },
+  {
+    "id": 1,
+    "shortTitle": "2. Cơ sở & Trách nhiệm",
+    "badge": "CHUYÊN ĐỀ CHI BỘ QUÝ IV/2026 — TRANG 2 / 6",
+    "title": "Cơ sở chính trị, định hướng chuyển đổi số & Trách nhiệm Đảng viên – Giáo viên",
+    "subtitle": "Quán triệt văn bản chỉ đạo của Trung ương, Đảng ủy Phường Tân Định và thích nghi nền tảng mới của Ngành",
+    "imageSrc": "assets/slide2.jpg",
+    "imageCaption": "Ảnh thực tế: Hội nghị ngành Giáo dục triển khai nội dung giáo dục trí tuệ nhân tạo và chuyển đổi số",
+    "takeaway": "Chủ động học hỏi, thích nghi nhanh với các nền tảng chuyển đổi số mới của Ngành và K12 Online đi đôi với bản lĩnh tự kiểm chứng tri thức và giữ gìn đạo đức số cho học sinh.",
+    "script": "Kính thưa các đồng chí, chuyển sang trang thứ hai, chúng ta cùng quán triệt cơ sở chính trị, định hướng thích nghi nền tảng mới của Ngành và ba trách nhiệm cốt lõi của Đảng viên giáo viên. Trước hết, chuyên đề bám sát Nghị quyết số 57-NQ/TW ngày 22 tháng 12 năm 2024 của Bộ Chính trị về đột phá chuyển đổi số; Chỉ thị số không bảy, Cê Tê gạch chéo Tê Vê đúp, ngày mười ba tháng bảy năm hai nghìn không trăm hai mươi sáu của Bộ Chính trị về: Đẩy mạnh học tập, thực hành tư tưởng, đạo đức, phương pháp, phong cách Hồ Chí Minh trong giai đoạn phát triển mới; cùng Chỉ thị số 50-CT/TW, Kế hoạch số 26-KH/ĐU của Đảng ủy Phường Tân Định và Thông tư số 15/2026/TT-BGDĐT về năng lực số. Trong thời đại chuyển đổi số hiện nay, mỗi thầy cô phải chủ động tìm tòi, học hỏi và thích nghi nhanh với những công nghệ mới, những nền tảng chuyển đổi số mới do ngành Giáo dục triển khai. Bên cạnh nền tảng học tập trực tuyến K12 Online, thầy cô có thể sáng tạo ra nhiều hình thức giảng dạy thông minh, sinh động khác phù hợp với đặc thù từng môn học. Từ yêu cầu đó, người Đảng viên giáo viên cần nêu cao ba trách nhiệm cốt lõi: Tiên phong tự học tập, tự trau dồi và thích nghi công nghệ mới, tuyệt đối không làm đối phó; định hướng nhân cách và đạo đức số, rèn tư duy độc lập cho học sinh trước thông tin từ AI; và luôn kiểm chứng khoa học mọi học liệu AI gợi ý, bảo mật tuyệt đối dữ liệu cá nhân học sinh. Mời các đồng chí cùng đến với câu hỏi của phần hai: Trước yêu cầu thích nghi với các nền tảng chuyển đổi số mới của Ngành và ứng dụng AI vào chuyên môn, Đảng viên – Giáo viên cần đặt yêu cầu nào lên hàng đầu? Kính mời các đồng chí suy nghĩ và chọn đáp án phù hợp nhất.",
+    "bodyHTML": "\n          <div class=\"info-block\">\n            <h3>📜 Cơ sở chính trị &amp; Định hướng thích nghi nền tảng mới</h3>\n            <ul class=\"bullet-list\">\n              <li><b>Văn bản chỉ đạo:</b> Nghị quyết số 57-NQ/TW (22/12/2024); <b>Chỉ thị số 07-CT/TW ngày 13/7/2026 của Bộ Chính trị về “Đẩy mạnh học tập, thực hành tư tưởng, đạo đức, phương pháp, phong cách Hồ Chí Minh trong giai đoạn phát triển mới”</b>; Chỉ thị số 50-CT/TW; Kế hoạch số 26-KH/ĐU của Đảng ủy Phường Tân Định; Thông tư số 15/2026/TT-BGDĐT.</li>\n              <li><b>Thích nghi nền tảng số của Ngành:</b> Chủ động tìm tòi, học hỏi và thích nghi nhanh với các công nghệ mới, nền tảng chuyển đổi số mới do ngành Giáo dục triển khai; kết hợp linh hoạt <b>K12 Online</b> cùng nhiều hình thức giảng dạy thông minh, sinh động theo đặc thù bộ môn.</li>\n            </ul>\n          </div>\n          <div class=\"info-block blue\">\n            <h3>🛡️ 3 trách nhiệm cốt lõi của Đảng viên – Giáo viên</h3>\n            <ul class=\"bullet-list\">\n              <li><b>Tiên phong tự học tập, không làm đối phó:</b> Chủ động thích nghi nhanh với công nghệ và nền tảng chuyển đổi số mới của Ngành; tích cực tự trau dồi kỹ năng ứng dụng AI thiết thực.</li>\n              <li><b>Định hướng nhân cách &amp; đạo đức số:</b> Rèn học sinh tính trung thực, năng lực tự phản biện trước đáp án nhanh của công nghệ AI.</li>\n              <li><b>Thẩm định khoa học &amp; bảo mật dữ liệu:</b> Luôn kiểm chứng nội dung do AI gợi ý và bảo mật tuyệt đối thông tin học sinh trên môi trường trực tuyến.</li>\n            </ul>\n          </div>",
+    "question": {
+      "id": "q2",
+      "stem": "Trước yêu cầu thích nghi với các nền tảng chuyển đổi số mới của Ngành và ứng dụng AI vào chuyên môn, Đảng viên – Giáo viên cần đặt yêu cầu nào lên hàng đầu?",
+      "options": [
+        "Thực hiện qua loa cho đủ chỉ tiêu và sao chép nguyên văn nội dung AI mà không cần kiểm tra.",
+        "Chủ động học hỏi công nghệ mới và nền tảng K12 Online một cách thực chất; luôn kiểm chứng học liệu AI và bảo mật dữ liệu học sinh.",
+        "Chia sẻ dữ liệu hồ sơ học sinh lên các công cụ AI mở bên ngoài để nhờ phân tích tự động.",
+        "Đợi đồng nghiệp thao tác xong hoàn toàn mới làm theo một cách thụ động."
+      ],
+      "answer": 1,
+      "feedbackOk": "Chính xác! Tinh thần tự học tập, chủ động thích nghi nhanh với công nghệ và nền tảng số mới của Ngành đi liền với kiểm chứng học liệu AI và bảo mật dữ liệu học sinh là trách nhiệm hàng đầu."
+    }
+  },
+  {
+    "id": 2,
+    "shortTitle": "3. Hạ tầng số trường",
+    "badge": "CHUYÊN ĐỀ CHI BỘ QUÝ IV/2026 — TRANG 3 / 6",
+    "title": "Hạ tầng tivi thông thường, đường mạng LAN & Laptop cá nhân tại trường",
+    "subtitle": "Khai thác đúng thực chất điều kiện cơ sở vật chất sẵn có, khơi dậy tinh thần tự chủ đổi mới",
+    "imageSrc": "assets/slide3.jpg",
+    "imageCaption": "Ảnh thực tế: Tiết học của học sinh trong trường kết hợp thuyết trình và màn hình trình chiếu trực quan",
+    "takeaway": "Nhà trường đã bảo đảm tivi thông thường, đường truyền Internet tốc độ cao qua đường mạng LAN, 100% giáo viên có laptop và được tập huấn; mấu chốt còn lại là tinh thần tự học tập, tự trau dồi để tạo nên những bài giảng sinh động.",
+    "script": "Kính thưa các đồng chí, tại trang thứ ba, chúng ta nhìn thẳng vào điều kiện cơ sở vật chất thực tế tại Trường THPT Năng khiếu TDTT để thống nhất hành động. Trước hết, về trang thiết bị lớp học, các phòng học hiện nay đã được trang bị tivi thông thường phục vụ trình chiếu bài giảng trực quan; kết nối đồng bộ với hệ thống đường truyền Internet tốc độ cao thông qua đường mạng LAN ổn định tại từng phòng. Sự kết hợp giữa tivi thông thường và đường mạng LAN tốc độ cao hoàn toàn đáp ứng rất tốt việc truyền tải bài giảng tương tác, mô phỏng trực quan và tổ chức hoạt động học tập qua K12 Online hay các công cụ dạy học sáng tạo khác ngay trên lớp. Thứ hai, về phương tiện và năng lực đội ngũ, 100% giáo viên nhà trường đều đã có máy tính laptop cá nhân và thường xuyên được bồi dưỡng, tập huấn về ứng dụng công nghệ số trong giảng dạy. Tuy nhiên, chúng ta cũng cần thẳng thắn trao đổi, ý kiến rằng: thiết bị tốt hay đường mạng LAN ổn định chỉ phát huy giá trị khi đi kèm tinh thần tự giác của người thầy. Mỗi Đảng viên, mỗi giáo viên phải giữ tinh thần thường xuyên học tập, tự trau dồi kiến thức, chủ động tìm tòi những công nghệ mới để tạo ra nhiều bài giảng sinh động, lôi cuốn phù hợp đặc thù môn học, tuyệt đối không làm qua loa đối phó. Đến với câu hỏi thảo luận của phần ba: Nhận định nào phản ánh đúng nhất về điều kiện hạ tầng lớp học hiện có và yêu cầu đối với Đảng viên – Giáo viên tại trường ta? Kính mời các đồng chí cùng cân nhắc và lựa chọn phương án chính xác.",
+    "bodyHTML": "\n          <div class=\"infra-grid\">\n            <div class=\"infra-box\">\n              <div class=\"infra-title\">📺 Tivi thông thường &amp; Mạng LAN</div>\n              <div class=\"infra-lbl\">Phòng học có tivi kết nối laptop và đường truyền Internet tốc độ cao qua đường mạng LAN</div>\n            </div>\n            <div class=\"infra-box\">\n              <div class=\"infra-title\">💻 100% Laptop cá nhân</div>\n              <div class=\"infra-lbl\">100% thầy cô trang bị laptop cá nhân, được tập huấn CNTT và AI thiết kế bài giảng</div>\n            </div>\n            <div class=\"infra-box\">\n              <div class=\"infra-title\">🧭 Nền tảng số linh hoạt</div>\n              <div class=\"infra-lbl\">Kết hợp K12 Online cùng nhiều hình thức giảng dạy tương tác sáng tạo theo môn học</div>\n            </div>\n          </div>\n          <div class=\"info-block teal\">\n            <h3>🔥 Thông điệp trách nhiệm tại Trường THPT Năng khiếu TDTT</h3>\n            <ul class=\"bullet-list\">\n              <li><b>Tận dụng tối đa thiết bị sẵn có:</b> Kết nối laptop cá nhân qua mạng LAN lên màn hình tivi thông thường tại lớp để trực quan hóa bài giảng và tương tác qua K12 Online.</li>\n              <li><b>Thường xuyên học tập, tự trau dồi:</b> Khắc phục tâm lý làm đối phó, chủ động sáng tạo bài giảng sinh động phù hợp với đặc trưng từng bộ môn.</li>\n            </ul>\n          </div>",
+    "question": {
+      "id": "q3",
+      "stem": "Nhận định nào phản ánh đúng nhất về điều kiện hạ tầng lớp học hiện có và yêu cầu đối với Đảng viên – Giáo viên tại trường ta?",
+      "options": [
+        "Trường chưa có máy tính cá nhân nên thầy cô chưa thể tiếp cận công nghệ mới.",
+        "Phòng học có tivi thông thường nối Internet qua đường mạng LAN tốc độ cao, 100% giáo viên có laptop; đòi hỏi mỗi người tự học tập, tự trau dồi để tạo bài giảng sinh động, không làm đối phó.",
+        "Phải chờ thay toàn bộ thiết bị mới đắt tiền hơn nữa rồi mới triển khai đổi mới phương pháp dạy học.",
+        "Chỉ sử dụng tivi lớp học để mở văn bản tĩnh cho học sinh chép bài thay bảng phấn."
+      ],
+      "answer": 1,
+      "feedbackOk": "Chính xác! Tận dụng hiệu quả tivi thông thường, đường mạng LAN tốc độ cao, laptop cá nhân cùng tinh thần học tập, tự trau dồi, không làm đối phó chính là chìa khóa đổi mới."
+    }
+  },
+  {
+    "id": 3,
+    "shortTitle": "4. AI thiết kế bài giảng",
+    "badge": "CHUYÊN ĐỀ CHI BỘ QUÝ IV/2026 — TRANG 4 / 6",
+    "title": "Ứng dụng AI gợi ý, ý tưởng thiết kế bài giảng tương tác & Hiệu quả so với trước đây",
+    "subtitle": "Khai thác AI hỗ trợ soạn Kế hoạch bài dạy 5512, phát huy sự sáng tạo đa dạng của mỗi giáo viên",
+    "imageSrc": "assets/slide4.jpg",
+    "imageCaption": "Ảnh thực tế: Giáo viên Việt Nam trao đổi, phối hợp khai thác công cụ số trên laptop để thiết kế bài giảng",
+    "takeaway": "AI là người trợ lý gợi ý, ý tưởng xây dựng Kế hoạch bài dạy và bài giảng tương tác sinh động, giúp giảm 50% đến 70% thời gian kỹ thuật; giáo viên giữ vai trò sáng tạo và thẩm định chuyên môn.",
+    "script": "Kính thưa các đồng chí, trang thứ tư đi thẳng vào câu hỏi thiết thực nhất trong tổ chuyên môn: sử dụng AI như thế nào cho phù hợp, hiệu quả và việc thiết kế bài giảng tương tác trong thời đại AI có lợi ích gì so với trước đây? Thứ nhất, về cách dùng AI đúng chuẩn. Đối với thầy cô giáo, chúng ta coi AI là người trợ lý đắc lực giúp gợi ý, ý tưởng xây dựng Kế hoạch bài dạy theo Công văn 5512; hỗ trợ thiết kế hệ thống câu hỏi phân hóa, mô phỏng trực quan sinh động và tình huống tương tác đa chiều phù hợp phong cách sáng tạo riêng của từng giáo viên với học sinh. Tuyệt đối không lạm dụng hay sao chép máy móc; mọi kiến thức, số liệu và câu hỏi đều phải qua bước kiểm duyệt chuẩn xác của giáo viên đứng lớp. Đối với học sinh, thầy cô hướng dẫn các em dùng AI như người bạn gợi mở hướng tư duy và tự rà soát kiến thức, tuyệt đối không làm thay bài tập hay gian lận kiểm tra. Thứ hai, so sánh lợi ích vượt trội với trước đây. Nếu trước kia, giáo viên tốn nhiều giờ tự tìm ảnh tĩnh, gõ lại từng bảng biểu và bài giảng dễ thiên về một chiều; thì nay nhờ AI, thời gian xử lý kỹ thuật giảm từ 50% đến 70%, giúp thầy cô dồn tâm huyết sáng tạo các bài giảng tương tác lôi cuốn, trình chiếu qua laptop, đường mạng LAN lên tivi thông thường và tích hợp trên K12 Online. Sau đây là câu hỏi thảo luận của trang bốn: Phương án nào thể hiện cách khai thác trí tuệ nhân tạo (AI) đúng đắn nhất khi thầy cô xây dựng Kế hoạch bài dạy theo Công văn 5512? Kính mời các đồng chí cùng lắng nghe và chọn phương án đúng.",
+    "bodyHTML": "\n          <div class=\"info-block blue\">\n            <h3>🤖 Sử dụng AI đúng cách để thiết kế bài giảng tương tác</h3>\n            <ul class=\"bullet-list\">\n              <li><b>Với giáo viên:</b> Khai thác AI để <b>gợi ý, ý tưởng</b> thiết kế Kế hoạch bài dạy (Công văn 5512), câu hỏi phân hóa, mô phỏng trực quan và trò chơi cho bài giảng tương tác với học sinh theo nét sáng tạo riêng; luôn kiểm chứng chuyên môn, không sao chép thụ động.</li>\n              <li><b>Với học sinh:</b> Định hướng dùng AI để gợi mở hướng tư duy, tra cứu khái niệm và tự ôn tập, nghiêm cấm việc làm thay bài tập hay gian lận.</li>\n            </ul>\n          </div>\n          <div class=\"compare-grid\">\n            <div class=\"cmp-card\">\n              <div class=\"cmp-head\">🕒 Trước đây (Thủ công, một chiều)</div>\n              <ul class=\"bullet-list\">\n                <li>Tốn nhiều giờ tìm ảnh tĩnh, dàn trang slide và nhập liệu thủ công.</li>\n                <li>Bài giảng nặng thuyết trình một chiều, khó phân hóa trình độ lớp học.</li>\n              </ul>\n            </div>\n            <div class=\"cmp-card modern\">\n              <div class=\"cmp-head\">⚡ Thời đại AI (Tương tác, sáng tạo)</div>\n              <ul class=\"bullet-list\">\n                <li>Giảm <b>50% đến 70%</b> thời gian kỹ thuật, tập trung sáng tạo hoạt động sư phạm.</li>\n                <li>Dễ tạo bài giảng tương tác chiếu qua LAN – tivi lớp và kết hợp K12 Online.</li>\n              </ul>\n            </div>\n          </div>",
+    "question": {
+      "id": "q4",
+      "stem": "Phương án nào thể hiện cách khai thác trí tuệ nhân tạo (AI) đúng đắn nhất khi thầy cô xây dựng Kế hoạch bài dạy theo Công văn 5512?",
+      "options": [
+        "Ra lệnh cho AI xuất toàn bộ bài soạn rồi in ra dùng luôn, không cần đọc soát lại nội dung.",
+        "Dùng AI để gợi ý, ý tưởng hoạt động, câu hỏi phân hóa và mô phỏng cho bài giảng tương tác; sau đó tự kiểm chứng, tinh chỉnh sát trình độ học sinh.",
+        "Cấm hoàn toàn giáo viên tham khảo AI vì lo ngại sai lệch kiến thức chuyên môn.",
+        "Nhờ AI giải sẵn toàn bộ bài tập để gửi cho học sinh chép trước khi lên lớp."
+      ],
+      "answer": 1,
+      "feedbackOk": "Chính xác! Coi AI là trợ lý gợi ý, ý tưởng thiết kế bài giảng tương tác kết hợp khâu kiểm chứng sư phạm giúp tiết kiệm 50% đến 70% thời gian kỹ thuật mà vẫn phát huy dấu ấn sáng tạo của từng thầy cô."
+    }
+  },
+  {
+    "id": 4,
+    "shortTitle": "5. Lớp học & Sân cờ",
+    "badge": "CHUYÊN ĐỀ CHI BỘ QUÝ IV/2026 — TRANG 5 / 6",
+    "title": "Hiệu quả tương tác trong lớp học & Đổi mới hoạt động ngoại khóa, sinh hoạt dưới cờ",
+    "subtitle": "Kết nối bài giảng tương tác đa phương tiện từ phòng học đến không gian ngoại khóa sân trường",
+    "imageSrc": "assets/slide5.png",
+    "imageCaption": "Ảnh thực tế: Học sinh THPT Việt Nam tham gia trình bày tương tác trong tiết sinh hoạt trong lớp",
+    "takeaway": "Bài giảng tương tác cùng công nghệ số và AI giúp tiết học trên lớp trực quan, hứng thú đồng thời làm mới sinh động các hoạt động ngoại khóa, sinh hoạt dưới cờ trong nhà trường.",
+    "script": "Thưa các đồng chí, trang thứ năm làm rõ hiệu quả trực tiếp đối với học sinh cả trong từng tiết học tương tác trên lớp lẫn các hoạt động ngoại khóa, sinh hoạt dưới cờ. Trước hết, ngay trong lớp học, khi giáo viên dùng laptop nối đường mạng LAN trình chiếu lên tivi thông thường và phối hợp với K12 Online cùng các phần mềm dạy học thông minh; những kiến thức trừu tượng được trực quan hóa thành mô hình sống động, bài tập tương tác có phản hồi đúng sai tức thì. Học sinh hào hứng phát biểu, thảo luận nhóm, tự ôn tập trước và sau giờ học theo nhịp độ riêng, rèn luyện tư duy phản biện của công dân số. Song song đó, công nghệ số và AI còn giúp đổi mới rõ rệt hoạt động ngoại khóa và sinh hoạt dưới cờ đầu tuần. Thay cho cách đọc thông báo một chiều khô cứng trước đây; giáo viên và đoàn thanh niên có thể khai thác công nghệ để trình chiếu video tư liệu, hình ảnh trực quan giàu cảm xúc, tổ chức đố vui kiến thức tương tác và quét mã QR nhanh gọn để học sinh tham gia trả lời khảo sát kỹ năng sống, truyền thống lịch sử hay an toàn học đường ngay tại sân trường. Mời các đồng chí cùng trả lời câu hỏi của phần năm: Giải pháp nào giúp nâng cao chất lượng tương tác trong lớp học và đổi mới sinh động hoạt động ngoại khóa, sinh hoạt dưới cờ hiện nay? Kính mời các đồng chí suy ngẫm và chọn phương án phù hợp nhất.",
+    "bodyHTML": "\n          <div class=\"info-block\">\n            <h3>🎓 Hiệu quả bài giảng tương tác trong lớp học</h3>\n            <ul class=\"bullet-list\">\n              <li><b>Trực quan &amp; tương tác tại chỗ:</b> Bài giảng tương tác kết hợp mô phỏng, câu hỏi phản hồi nhanh chiếu qua mạng LAN lên tivi giúp học sinh hiểu sâu bản chất và tham gia sôi nổi.</li>\n              <li><b>Phát triển năng lực tự học:</b> Kho bài tập trên K12 Online và học liệu số giúp học sinh chủ động ôn luyện, hình thành tư duy phản biện trước thông tin công nghệ.</li>\n            </ul>\n          </div>\n          <div class=\"info-block teal\">\n            <h3>🇻🇳 Đổi mới hoạt động ngoại khóa, sinh hoạt dưới cờ</h3>\n            <ul class=\"bullet-list\">\n              <li><b>Trực quan hóa chuyên đề sân trường:</b> Trình chiếu video tư liệu, hình ảnh sinh động thay cho cách đọc văn bản một chiều kéo dài.</li>\n              <li><b>Tương tác trực tiếp dưới sân cờ:</b> Tổ chức trò chơi đố vui kiến thức và quét <b>mã QR</b> phản hồi nhanh về kỹ năng sống, pháp luật, truyền thống lịch sử cho toàn trường tham gia.</li>\n            </ul>\n          </div>",
+    "question": {
+      "id": "q5",
+      "stem": "Giải pháp nào giúp nâng cao chất lượng tương tác trong lớp học và đổi mới sinh động hoạt động ngoại khóa, sinh hoạt dưới cờ hiện nay?",
+      "options": [
+        "Chỉ giữ hình thức một người đứng đọc văn bản thông báo kéo dài trên bục phát biểu hoặc trong lớp.",
+        "Kết hợp bài giảng tương tác trực quan qua tivi – mạng LAN và K12 Online trong lớp, cùng video tư liệu, trò chơi câu hỏi và mã QR dưới sân cờ.",
+        "Cắt giảm hoàn toàn các chuyên đề giáo dục truyền thống, kỹ năng sống trong giờ chào cờ.",
+        "Phát tài liệu giấy dài nhiều trang để học sinh tự ngồi đọc suốt buổi sinh hoạt."
+      ],
+      "answer": 1,
+      "feedbackOk": "Chính xác! Kết hợp bài giảng tương tác trên lớp với trình chiếu video tư liệu, trò chơi đố vui và mã QR trong hoạt động ngoại khóa, sinh hoạt dưới cờ mang lại hiệu quả tiếp thu và hứng thú vượt trội."
+    }
+  },
+  {
+    "id": 5,
+    "shortTitle": "6. Kho học liệu & Cam kết",
+    "badge": "CHUYÊN ĐỀ CHI BỘ QUÝ IV/2026 — TRANG 6 / 6",
+    "title": "Xây dựng kho học liệu dùng chung & Cam kết hành động Chi bộ",
+    "subtitle": "Lan tỏa văn hóa chia sẻ chuyên môn, tự học tập, tự trau dồi và đồng bộ chuyển đổi số toàn trường",
+    "imageSrc": "assets/slide6.jpg",
+    "imageCaption": "Ảnh thực tế: Giáo viên và học sinh THPT cùng thực hành sáng tạo khoa học kỹ thuật",
+    "takeaway": "Chi bộ đoàn kết xây dựng kho học liệu dùng chung theo tổ chuyên môn, duy trì tự học tập, tự trau dồi, thích nghi nhanh công nghệ mới và cam kết hành động thực chất vì học sinh.",
+    "script": "Kính thưa các đồng chí, khép lại chuyên đề tại trang thứ sáu là phần đề xuất, kiến nghị và bản cam kết hành động của Chi bộ Trường THPT Năng khiếu TDTT. Về đề xuất đối với Chi ủy, Ban Giám hiệu và các tổ chuyên môn; tôi xin kiến nghị nhà trường tiếp tục xây dựng kho học liệu số và ngân hàng bài giảng tương tác dùng chung được kiểm duyệt chuẩn xác theo từng bộ môn trên nền tảng K12 Online; đồng thời duy trì các buổi trao đổi, ý kiến, chia sẻ kinh nghiệm thực tế ngay trong sinh hoạt tổ chuyên môn để thầy cô hỗ trợ nhau từ cách viết câu lệnh AI gợi ý, ý tưởng cho đến sáng tạo hình thức dạy học thông minh phù hợp từng môn. Về cam kết hành động của mỗi Đảng viên giáo viên; chúng tôi quyết tâm giữ vững tinh thần thường xuyên học tập, tự trau dồi kiến thức, chủ động tìm tòi và thích nghi nhanh với những công nghệ mới, những nền tảng chuyển đổi số mới do ngành Giáo dục triển khai, tuyệt đối nói không với cách làm đối phó. Khai thác hiệu quả tivi thông thường, đường mạng LAN tốc độ cao cùng laptop cá nhân để nâng cao chất lượng bài giảng tương tác trên lớp lẫn hoạt động ngoại khóa, sinh hoạt dưới cờ; đồng thời hướng dẫn học sinh dùng AI trung thực, an toàn, sáng tạo. Đến với câu hỏi tổng kết cuối cùng ở trang sáu: Hành động thiết thực nào thể hiện tinh thần trách nhiệm cao nhất của mỗi Đảng viên – Giáo viên Chi bộ sau buổi sinh hoạt chuyên đề Quý IV/2026? Xin trân trọng cảm ơn sự chú ý lắng nghe của các đồng chí; kính mời các đồng chí hoàn thành câu hỏi cuối cùng và đóng góp ý kiến thảo luận cho Chi bộ.",
+    "bodyHTML": "\n          <div class=\"info-block teal\">\n            <h3>🏛️ Đề xuất, kiến nghị thực tiễn tại nhà trường</h3>\n            <ul class=\"bullet-list\">\n              <li><b>Kho học liệu số dùng chung:</b> Xây dựng thư viện Kế hoạch bài dạy, ngân hàng câu hỏi và bài giảng tương tác chuẩn hóa theo từng tổ chuyên môn trên K12 Online.</li>\n              <li><b>Sinh hoạt chia sẻ kinh nghiệm công nghệ:</b> Duy trì trao đổi, ý kiến thực tế về các công cụ AI và hình thức dạy học thông minh phù hợp đặc thù từng bộ môn.</li>\n            </ul>\n          </div>\n          <div class=\"info-block\">\n            <h3>🤝 Cam kết hành động của mỗi Đảng viên – Giáo viên</h3>\n            <ul class=\"bullet-list\">\n              <li><b>Thường xuyên học tập, tự trau dồi:</b> Chủ động tìm tòi, thích nghi nhanh với các công nghệ mới và nền tảng chuyển đổi số mới của Ngành, tuyệt đối không làm đối phó.</li>\n              <li><b>Phát huy đồng bộ hạ tầng lớp học:</b> Sử dụng thuần thục tivi thông thường nối mạng LAN, laptop cá nhân và K12 Online cho cả giờ học tương tác lẫn sinh hoạt dưới cờ.</li>\n              <li><b>Đồng hành cùng học sinh:</b> Kiên trì giáo dục đạo đức số, hướng dẫn các em biết ứng dụng AI trung thực, an toàn và sáng tạo.</li>\n            </ul>\n          </div>",
+    "question": {
+      "id": "q6",
+      "stem": "Hành động thiết thực nào thể hiện tinh thần trách nhiệm cao nhất của mỗi Đảng viên – Giáo viên Chi bộ sau buổi sinh hoạt chuyên đề Quý IV/2026?",
+      "options": [
+        "Chờ đồng nghiệp làm sẵn hết mọi học liệu mới tham khảo khi gần cuối năm học.",
+        "Chủ động tự học tập, tự trau dồi, thích nghi nhanh với công nghệ và nền tảng số mới của Ngành; đóng góp kho học liệu dùng chung và phát huy đồng bộ tivi – mạng LAN – laptop trong bài giảng tương tác.",
+        "Ngừng hoàn toàn các hoạt động ngoại khóa, sinh hoạt dưới cờ để tập trung gõ văn bản.",
+        "Sử dụng tài khoản cá nhân tách rời, không tham gia chia sẻ kinh nghiệm cùng tổ chuyên môn."
+      ],
+      "answer": 1,
+      "feedbackOk": "Chính xác! Tự học tập, tự trau dồi, thích nghi nhanh với các công nghệ mới và nền tảng chuyển đổi số của Ngành, không làm đối phó và đóng góp kho học liệu dùng chung chính là cam kết thiết thực nhất của Chi bộ."
+    }
+  }
+];
+
+    function updateToolbarAndNav() {
+      const pills = document.getElementById('slidePills');
+      pills.innerHTML = SLIDES.map((s, idx) => {
+        const isDone = answers[s.question.id] && answers[s.question.id].done;
+        const cls = ['pill-item'];
+        if (idx === currentSlide) cls.push('active');
+        if (isDone) cls.push('done');
+        return `<button class="${cls.join(' ')}" onclick="goSlide(${idx})">${s.shortTitle}</button>`;
+      }).join('');
+
+      let doneCnt = 0;
+      let okCnt = 0;
+      SLIDES.forEach(s => {
+        const st = answers[s.question.id];
+        if (st && st.done) {
+          doneCnt++;
+          if (st.chosen === s.question.answer) okCnt++;
+        }
+      });
+
+      document.getElementById('progressBadge').textContent = `📋 ${doneCnt}/${SLIDES.length} câu (Đúng ${okCnt})`;
+      document.getElementById('btnPrev').disabled = currentSlide === 0;
+      const btnNext = document.getElementById('btnNext');
+      if (currentSlide === SLIDES.length - 1) {
+        btnNext.disabled = true;
+        btnNext.textContent = '✓ Hoàn thành 6 phần';
+      } else {
+        btnNext.disabled = false;
+        btnNext.textContent = 'Phần tiếp theo →';
+      }
+      const btnRestart = document.getElementById('btnRestartBottom');
+      if (btnRestart) btnRestart.style.display = doneCnt === SLIDES.length ? 'inline-block' : 'none';
+
+      document.getElementById('navStatus').innerHTML =
+        `Trang <b>${currentSlide + 1}/${SLIDES.length}</b> • Hoàn thành thảo luận: <b>${doneCnt}/${SLIDES.length}</b>`;
+    }
+
+    function renderQuizCard(slide, idx) {
+      const q = slide.question;
+      const st = answers[q.id] || {};
+      const optsHtml = q.options.map((opt, oi) => {
+        let cls = 'mcq-opt';
+        if (st.done) {
+          if (oi === q.answer) cls += ' correct';
+          else if (oi === st.chosen) cls += ' wrong';
+        }
+        const letter = String.fromCharCode(65 + oi);
+        return `<button class="${cls}" ${st.done ? 'disabled' : ''} onclick="chooseMCQ('${q.id}', ${oi})"><span class="opt-key">${letter}.</span> <span>${opt}</span></button>`;
+      }).join('');
+
+      const fbHtml = st.done
+        ? (st.chosen === q.answer
+            ? `<div class="q-feedback ok">✅ ${q.feedbackOk}</div>`
+            : `<div class="q-feedback err">ℹ️ Phương án chuẩn xác hơn là <b>${String.fromCharCode(65 + q.answer)}</b>. ${q.feedbackOk}</div>`)
+        : '';
+
+      return `
+        <div class="quiz-card" id="card_${q.id}">
+          <div class="quiz-head">
+            <span class="q-badge">Trắc nghiệm thảo luận (${idx + 1}/6)</span>
+            <span class="q-status">${st.done ? 'Đã phản hồi ✓' : 'Chọn 1 phương án'}</span>
+          </div>
+          <div class="quiz-fig-wrap">
+            <img src="${slide.imageSrc}" alt="${slide.imageCaption}" loading="lazy" onerror="handleImgFallback(this, ${idx});" />
+            <div class="quiz-fig-cap">${slide.imageCaption}</div>
+          </div>
+          <div class="q-stem"><span class="q-prefix">Câu ${idx + 1}:</span> ${q.stem}</div>
+          <div class="mcq-options">${optsHtml}</div>
+          ${fbHtml}
+        </div>`;
+    }
+
+    function renderCurrentSlide() {
+      const s = SLIDES[currentSlide];
+      const box = document.getElementById('mainContainer');
+      box.innerHTML = `
+        <div class="slide-grid">
+          <section class="content-card">
+            <div class="hero-banner">
+              <div class="hero-tag">${s.badge}</div>
+              <h2>${s.title}</h2>
+              <div class="hero-sub">${s.subtitle}</div>
+            </div>
+            <div class="card-body">${s.bodyHTML}</div>
+          </section>
+          <aside class="right-col">
+            ${renderQuizCard(s, currentSlide)}
+            <div class="takeaway-box">
+              <h4>💡 Thông điệp cốt lõi</h4>
+              <div>${s.takeaway}</div>
+            </div>
+          </aside>
+        </div>`;
+      updateToolbarAndNav();
+    }
+
+    function chooseMCQ(qid, idx) {
+      if (answers[qid] && answers[qid].done) return;
+      answers[qid] = { done: true, chosen: idx };
+      const s = SLIDES[currentSlide];
+      const el = document.getElementById('card_' + qid);
+      if (el) el.outerHTML = renderQuizCard(s, currentSlide);
+      updateToolbarAndNav();
+    }
+
+    function goSlide(idx) {
+      if (idx < 0 || idx >= SLIDES.length) return;
+      stopAllAudio();
+      currentSlide = idx;
+      renderCurrentSlide();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      scheduleSlideAutoPlay(idx);
+    }
+    const goToSlide = goSlide;
+
+    function restartPresentation() {
+      answers = {};
+      goSlide(0);
+    }
+
+    function toggleTheme() {
+      isDark = !isDark;
+      document.body.classList.toggle('dark-mode', isDark);
+      const btn = document.getElementById('themeBtn');
+      if (btn) btn.textContent = isDark ? '☀️ Sáng' : '🌙 Tối';
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    initBgmAutoStart();
+    renderCurrentSlide();
+    scheduleSlideAutoPlay(0);
+  </script>
+</body>
+</html>
